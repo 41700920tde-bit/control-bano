@@ -174,9 +174,10 @@
 
       <!-- PESTAÑA 2 -->
       <section id="tab-stats" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-1.5 border border-slate-200/80 shadow-sm grid grid-cols-2 gap-1.5">
+        <div class="bg-white rounded-2xl p-1.5 border border-slate-200/80 shadow-sm grid grid-cols-3 gap-1.5">
           <button type="button" data-stats-range="hoy" class="stats-range-btn py-2.5 rounded-xl text-xs font-bold transition-all bg-[#0F172A] text-white">Hoy</button>
           <button type="button" data-stats-range="7dias" class="stats-range-btn py-2.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-100">Últimos 7 días</button>
+          <button type="button" data-stats-range="todo" class="stats-range-btn py-2.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-100">Todo</button>
         </div>
 
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
@@ -465,12 +466,19 @@
       return getMadridDateStr(d);
     }
 
+    // Lector universal de fechas (ISO, dd/MM/yyyy y texto largo "Thu Dec 03 2026...")
     function normalizeFecha(raw) {
       const s = String(raw || "").trim();
-      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+      if (!s) return "";
       const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
       if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+      const months = { Jan:"01", Feb:"02", Mar:"03", Apr:"04", May:"05", Jun:"06", Jul:"07", Aug:"08", Sep:"09", Oct:"10", Nov:"11", Dec:"12" };
+      const gmt = s.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})/);
+      if (gmt && months[gmt[1]]) return `${gmt[3]}-${months[gmt[1]]}-${gmt[2].padStart(2, "0")}`;
+      const parsed = new Date(s.replace(/\s*\([^)]*\)\s*$/, ""));
+      if (!isNaN(parsed.getTime())) return getMadridDateStr(parsed);
       return s;
     }
 
@@ -478,7 +486,7 @@
       if (!raw) return "--:--";
       const s = String(raw).trim();
       if (/^\d{2}:\d{2}/.test(s)) return s.slice(0, 5);
-      const parsed = new Date(s);
+      const parsed = new Date(s.replace(/\s*\([^)]*\)\s*$/, ""));
       if (!isNaN(parsed.getTime())) return getMadridTimeStr(parsed);
       return s;
     }
@@ -527,7 +535,6 @@
           initDemoDataIfNeeded();
           state.docentes = JSON.parse(localStorage.getItem(LS_DEMO_DOCENTES) || "[]");
         } else {
-          // _t evita cualquier caché del navegador
           const url = `${GOOGLE_SCRIPT_URL}?action=docentes&_t=${Date.now()}`;
           const res = await fetch(url, { method: "GET", redirect: "follow" });
           const data = await res.json();
@@ -596,7 +603,6 @@
           state.registros = JSON.parse(localStorage.getItem(LS_DEMO_REGISTROS) || "[]");
         } else {
           document.getElementById("demo-banner").classList.add("hidden");
-          // _t=${Date.now()} garantiza datos frescos siempre sin caché
           const url = `${GOOGLE_SCRIPT_URL}?pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
           const res = await fetch(url, { method: "GET", redirect: "follow" });
           const data = await res.json();
@@ -655,7 +661,6 @@
       const savedDocente = localStorage.getItem(LS_DOCENTE_NAME) || "";
 
       if (savedPin && savedDocente) {
-        // Carga instantánea desde respaldo local mientras sincroniza con Google
         const cachedAlum = localStorage.getItem(LS_CACHE_ALUMNADO);
         const cachedReg = localStorage.getItem(LS_CACHE_REGISTROS);
         if (cachedAlum) state.alumnado = JSON.parse(cachedAlum);
@@ -670,7 +675,6 @@
           if (e.message === "BAD_PIN") {
             localStorage.removeItem(LS_PIN_SAVED);
           } else {
-            // Si falla la red al abrir, mantenemos los datos en caché sin borrar nada
             showToast("Sin conexión: mostrando último respaldo", true);
             return;
           }
@@ -693,7 +697,6 @@
       document.getElementById("app-shell").classList.add("flex");
     }
 
-    // Sincronización automática cuando el docente vuelve a abrir la app desde segundo plano
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         const savedPin = localStorage.getItem(LS_PIN_SAVED);
@@ -785,7 +788,6 @@
         await cargarDatosProtegidos(localStorage.getItem(LS_PIN_SAVED) || "");
         showToast("Datos actualizados");
       } catch (e) {
-        // Si falla la red, NO borramos state.registros
         showToast("No se pudo conectar. Se mantienen los datos actuales.", true);
       }
     });
@@ -870,6 +872,7 @@
       const hoy = getMadridDateStr();
       const limite7d = getDaysAgoStr(6);
       const subset = state.registros.filter(r => {
+        if (state.statsRange === "todo") return true;
         const f = normalizeFecha(r.fecha);
         return state.statsRange === "hoy" ? f === hoy : (f >= limite7d && f <= hoy);
       });
