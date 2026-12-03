@@ -802,7 +802,7 @@
     }
 
     // TARJETA ÚNICA POR ALUMNO CON NÚMERO DE SALIDAS Y TODOS SUS TRAMOS (SIN HORA EXACTA)
-    function renderSalidasHoy() {
+function renderSalidasHoy() {
       const hoy = getMadridDateStr();
       const query = document.getElementById("filter-search").value.trim().toLowerCase();
       const cursoFilter = document.getElementById("filter-curso").value;
@@ -814,24 +814,35 @@
         timeZone: "Europe/Madrid", day: "numeric", month: "short"
       }).format(new Date());
 
-      // Agrupar por alumno + curso; el alumno con la salida más reciente aparece primero
+      // Agrupar por alumno + curso
       const gruposMap = new Map();
-      for (let i = registrosHoy.length - 1; i >= 0; i--) {
+      for (let i = 0; i < registrosHoy.length; i++) {
         const r = registrosHoy[i];
         const key = `${r.curso}__${r.alumno}`;
         if (!gruposMap.has(key)) {
           gruposMap.set(key, { alumno: r.alumno, curso: r.curso, salidas: [] });
         }
-        gruposMap.get(key).salidas.unshift(r);
+        gruposMap.get(key).salidas.push(r);
       }
 
-      const filtrados = Array.from(gruposMap.values()).filter(g => {
-        const matchCurso = !cursoFilter || g.curso === cursoFilter;
-        const matchSearch = !query ||
-          (g.alumno || "").toLowerCase().includes(query) ||
-          g.salidas.some(s => (s.docente || "").toLowerCase().includes(query));
-        return matchCurso && matchSearch;
-      });
+      const filtrados = Array.from(gruposMap.values())
+        .filter(g => {
+          const matchCurso = !cursoFilter || g.curso === cursoFilter;
+          const matchSearch = !query ||
+            (g.alumno || "").toLowerCase().includes(query) ||
+            g.salidas.some(s => (s.docente || "").toLowerCase().includes(query));
+          return matchCurso && matchSearch;
+        })
+        .sort((a, b) => {
+          // 1º Ordenar por Curso
+          const cmpCurso = (a.curso || "").localeCompare(b.curso || "", "es", { numeric: true });
+          if (cmpCurso !== 0) return cmpCurso;
+          // 2º Dentro del curso, primero quien ha salido más veces hoy
+          const cmpCount = b.salidas.length - a.salidas.length;
+          if (cmpCount !== 0) return cmpCount;
+          // 3º Empate: orden alfabético del alumno
+          return (a.alumno || "").localeCompare(b.alumno || "", "es");
+        });
 
       const container = document.getElementById("lista-hoy-container");
       if (filtrados.length === 0) {
@@ -862,13 +873,14 @@
             : "";
 
           return `
-            <div class="py-1.5 border-t border-slate-100 first:border-t-0 first:pt-0 last:pb-0">
+            <div class="py-2 border-t border-slate-200/70 first:border-t-0 first:pt-0 last:pb-0">
               <div class="flex items-center flex-wrap gap-x-2 gap-y-1 text-xs">
                 <span class="w-1.5 h-1.5 rounded-full ${s.urgencia ? "bg-[#F45D48]" : "bg-[#00A4E4]"} shrink-0"></span>
                 <span class="font-bold text-[#0F172A]">${escapeHtml(s.tramoHorario)}</span>
-                <span class="text-slate-400">·</span>
-                <span class="text-slate-500 font-medium">${escapeHtml(s.docente)}</span>
                 ${urgBadge}
+              </div>
+              <div class="text-[11px] font-medium text-slate-500 pl-3.5 mt-0.5">
+                Docente: ${escapeHtml(s.docente)}
               </div>
               ${motivoTxt}
             </div>
