@@ -9,31 +9,21 @@
   <meta name="apple-mobile-web-app-title" content="Control Baño" />
   <title>Control de Baño - IES Pepe Ruíz Vela</title>
 
-  <!-- Iconos iniciales (se actualizan automáticamente a PNG 512x512 con el logo oficial al cargar) -->
   <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <link id="apple-icon-link" rel="apple-touch-icon" href="" />
   <link id="manifest-link" rel="manifest" href="" />
 
-  <!-- Tipografía -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            navy: '#0F172A',
-            turquoise: '#00A4E4',
-            coral: '#F45D48',
-            surface: '#F8FAFC',
-          }
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: { navy: '#0F172A', turquoise: '#00A4E4', coral: '#F45D48', surface: '#F8FAFC' }
         }
       }
     };
@@ -41,68 +31,42 @@
 
   <style>
     * { -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
-      overscroll-behavior-y: contain;
-    }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #F8FAFC; color: #0F172A; overscroll-behavior-y: contain; }
     .safe-top { padding-top: env(safe-area-inset-top); }
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-    @keyframes slideUp {
-      from { transform: translateY(16px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
+    @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .animate-slide-up { animation: slideUp 0.22s ease-out forwards; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
 
-  <!-- ========================================================= -->
-  <!-- PANTALLA DE LOGIN CON BUSCADOR Y LISTA DE DOCENTES        -->
-  <!-- ========================================================= -->
+  <!-- LOGIN -->
   <div id="login-screen" class="hidden min-h-screen flex flex-col justify-between bg-[#0F172A] px-4 py-6 safe-top safe-bottom">
     <div class="max-w-md w-full mx-auto my-auto">
-      <!-- Logo Oficial del Centro -->
       <div class="flex flex-col items-center text-center mb-5">
         <div id="login-logo-box" class="w-24 h-24 rounded-3xl bg-white p-1.5 shadow-2xl border-2 border-white/20 mb-3 overflow-hidden"></div>
         <h1 class="text-xl font-extrabold text-white tracking-tight">IES Pepe Ruíz Vela</h1>
         <p class="text-xs font-semibold text-[#00A4E4] mt-0.5">Control de Salidas al Baño</p>
       </div>
 
-      <!-- Tarjeta Acceso -->
       <form id="login-form" class="bg-white rounded-3xl p-5 shadow-2xl space-y-4">
         <div>
           <h2 class="text-base font-extrabold text-[#0F172A]">Acceso del Profesorado</h2>
           <p class="text-xs text-slate-500 mt-0.5">Busca y selecciona tu nombre e introduce el PIN del centro.</p>
         </div>
 
-        <!-- Buscador + Pestaña / Lista de Docentes -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <label for="docente-search" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
-              1. Selecciona Docente
-            </label>
-            <button id="btn-reload-docentes" type="button" class="text-[11px] font-bold text-[#00A4E4] hover:underline">
-              Actualizar lista
-            </button>
+            <label for="docente-search" class="block text-xs font-bold uppercase tracking-wider text-slate-600">1. Selecciona Docente</label>
+            <button id="btn-reload-docentes" type="button" class="text-[11px] font-bold text-[#00A4E4] hover:underline">Actualizar lista</button>
           </div>
-
-          <!-- Buscador -->
           <div class="relative">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
-            <input
-              id="docente-search"
-              type="search"
-              autocomplete="off"
-              placeholder="Buscar docente por nombre o apellidos..."
-              class="w-full pl-10 pr-4 py-2.5 text-sm font-medium rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-[#00A4E4] focus:outline-none transition-colors"
-            />
+            <input id="docente-search" type="search" autocomplete="off" placeholder="Buscar docente por nombre o apellidos..." class="w-full pl-10 pr-4 py-2.5 text-sm font-medium rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-[#00A4E4] focus:outline-none transition-colors" />
           </div>
 
-          <!-- Pestaña desplegada con la lista de docentes -->
           <div class="rounded-xl border-2 border-slate-200 bg-slate-50 overflow-hidden">
             <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] font-bold text-slate-500">
               <span>Lista de Docentes</span>
@@ -113,7 +77,6 @@
             </div>
           </div>
 
-          <!-- Docente seleccionado -->
           <div id="docente-selected-pill" class="hidden rounded-xl bg-[#00A4E4]/10 border border-[#00A4E4]/30 px-3 py-2 flex items-center justify-between">
             <span class="text-xs font-bold text-[#0F172A] truncate">Seleccionado: <span id="docente-selected-name" class="text-[#00A4E4]"></span></span>
             <svg class="w-4 h-4 text-[#00A4E4] shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
@@ -122,30 +85,14 @@
           </div>
         </div>
 
-        <!-- PIN del centro -->
         <div>
-          <label for="login-pin" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-            2. PIN del Centro
-          </label>
-          <input
-            id="login-pin"
-            type="password"
-            inputmode="numeric"
-            autocomplete="off"
-            maxlength="8"
-            placeholder="••••"
-            required
-            class="w-full px-4 py-3 text-center text-xl font-bold tracking-[0.4em] rounded-xl border-2 border-slate-200 focus:border-[#00A4E4] focus:outline-none transition-colors bg-slate-50"
-          />
+          <label for="login-pin" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">2. PIN del Centro</label>
+          <input id="login-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" required class="w-full px-4 py-3 text-center text-xl font-bold tracking-[0.4em] rounded-xl border-2 border-slate-200 focus:border-[#00A4E4] focus:outline-none transition-colors bg-slate-50" />
         </div>
 
         <div id="login-error" class="hidden rounded-xl bg-[#F45D48]/10 border border-[#F45D48]/30 px-3.5 py-2.5 text-xs font-semibold text-[#F45D48]"></div>
 
-        <button
-          id="btn-login-submit"
-          type="submit"
-          class="w-full py-3.5 rounded-xl bg-[#00A4E4] hover:bg-[#0090c8] active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-[#00A4E4]/25 transition-all"
-        >
+        <button id="btn-login-submit" type="submit" class="w-full py-3.5 rounded-xl bg-[#00A4E4] hover:bg-[#0090c8] active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-[#00A4E4]/25 transition-all">
           Entrar al Panel Docente
         </button>
       </form>
@@ -156,12 +103,8 @@
     </footer>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- APLICACIÓN PRINCIPAL                                      -->
-  <!-- ========================================================= -->
+  <!-- APP PRINCIPAL -->
   <div id="app-shell" class="hidden flex-col min-h-screen">
-
-    <!-- Cabecera Fija con el Logo del Centro -->
     <header class="sticky top-0 z-30 bg-[#0F172A] text-white shadow-md safe-top">
       <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -173,22 +116,12 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <span id="header-docente-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/10 text-xs font-semibold text-slate-200 max-w-[140px] truncate"></span>
-          <button
-            id="btn-refresh"
-            type="button"
-            title="Sincronizar datos"
-            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition-all"
-          >
+          <button id="btn-refresh" type="button" title="Sincronizar datos" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition-all">
             <svg id="refresh-icon" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </button>
-          <button
-            id="btn-logout"
-            type="button"
-            title="Cambiar docente / Cerrar sesión"
-            class="p-2 rounded-xl bg-white/10 hover:bg-[#F45D48]/30 active:scale-95 transition-all"
-          >
+          <button id="btn-logout" type="button" title="Cambiar docente / Cerrar sesión" class="p-2 rounded-xl bg-white/10 hover:bg-[#F45D48]/30 active:scale-95 transition-all">
             <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
@@ -196,16 +129,13 @@
         </div>
       </div>
 
-      <!-- Aviso Modo Demo Local -->
       <div id="demo-banner" class="hidden bg-amber-500/95 text-[#0F172A] text-[11px] font-bold text-center py-1 px-3">
         Modo Demo Local (Pendiente vincular hoja de cálculo)
       </div>
     </header>
 
-    <!-- Contenido Principal -->
     <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-32">
-
-      <!-- PESTAÑA 1: SALIDAS DE HOY -->
+      <!-- PESTAÑA 1 -->
       <section id="tab-hoy" class="space-y-4">
         <div class="grid grid-cols-2 gap-3">
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
@@ -229,19 +159,11 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
-            <input
-              id="filter-search"
-              type="search"
-              placeholder="Buscar alumno o docente..."
-              class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:border-[#00A4E4] focus:bg-white focus:outline-none transition-colors"
-            />
+            <input id="filter-search" type="search" placeholder="Buscar alumno o docente..." class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:border-[#00A4E4] focus:bg-white focus:outline-none transition-colors" />
           </div>
           <div class="flex items-center gap-2">
             <label for="filter-curso" class="text-xs font-bold text-slate-500 shrink-0">Curso:</label>
-            <select
-              id="filter-curso"
-              class="w-full px-3 py-2 text-sm font-medium rounded-xl bg-slate-50 border border-slate-200 focus:border-[#00A4E4] focus:outline-none"
-            >
+            <select id="filter-curso" class="w-full px-3 py-2 text-sm font-medium rounded-xl bg-slate-50 border border-slate-200 focus:border-[#00A4E4] focus:outline-none">
               <option value="">Todos los cursos</option>
             </select>
           </div>
@@ -250,15 +172,11 @@
         <div id="lista-hoy-container" class="space-y-2.5"></div>
       </section>
 
-      <!-- PESTAÑA 2: ESTADÍSTICAS -->
+      <!-- PESTAÑA 2 -->
       <section id="tab-stats" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-1.5 border border-slate-200/80 shadow-sm grid grid-cols-2 gap-1.5">
-          <button type="button" data-stats-range="hoy" class="stats-range-btn py-2.5 rounded-xl text-xs font-bold transition-all bg-[#0F172A] text-white">
-            Hoy
-          </button>
-          <button type="button" data-stats-range="7dias" class="stats-range-btn py-2.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-100">
-            Últimos 7 días
-          </button>
+          <button type="button" data-stats-range="hoy" class="stats-range-btn py-2.5 rounded-xl text-xs font-bold transition-all bg-[#0F172A] text-white">Hoy</button>
+          <button type="button" data-stats-range="7dias" class="stats-range-btn py-2.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-100">Últimos 7 días</button>
         </div>
 
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
@@ -274,10 +192,8 @@
           <div id="stats-por-curso" class="space-y-3"></div>
         </div>
       </section>
-
     </main>
 
-    <!-- Footer Institucional (sin mención a TDE) -->
     <footer class="fixed bottom-[72px] left-0 right-0 z-20 pointer-events-none safe-bottom">
       <div class="max-w-2xl mx-auto px-4 pb-1 text-center">
         <span class="inline-block px-3 py-0.5 rounded-full bg-[#F8FAFC]/90 backdrop-blur border border-slate-200/70 text-[10px] font-semibold text-slate-500 shadow-sm">
@@ -286,7 +202,6 @@
       </div>
     </footer>
 
-    <!-- Barra de Navegación Inferior Fija -->
     <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] safe-bottom">
       <div class="max-w-2xl mx-auto h-[68px] px-4 grid grid-cols-3 items-center">
         <button id="nav-hoy" type="button" class="flex flex-col items-center justify-center gap-1 py-1 text-[#00A4E4] font-bold">
@@ -297,11 +212,7 @@
         </button>
 
         <div class="flex justify-center">
-          <button
-            id="btn-nueva-salida"
-            type="button"
-            class="-mt-5 flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-2xl bg-[#00A4E4] hover:bg-[#0090c8] active:scale-95 text-white font-extrabold text-sm shadow-lg shadow-[#00A4E4]/35 border-4 border-[#F8FAFC] transition-all whitespace-nowrap"
-          >
+          <button id="btn-nueva-salida" type="button" class="-mt-5 flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-2xl bg-[#00A4E4] hover:bg-[#0090c8] active:scale-95 text-white font-extrabold text-sm shadow-lg shadow-[#00A4E4]/35 border-4 border-[#F8FAFC] transition-all whitespace-nowrap">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
@@ -319,9 +230,7 @@
     </nav>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL / FORMULARIO: NUEVA SALIDA                          -->
-  <!-- ========================================================= -->
+  <!-- MODAL NUEVA SALIDA -->
   <div id="modal-nueva-salida" class="hidden fixed inset-0 z-50 bg-[#0F172A]/70 backdrop-blur-sm flex items-end sm:items-center justify-center">
     <div class="bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[94vh] flex flex-col shadow-2xl animate-slide-up safe-bottom">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
@@ -338,18 +247,14 @@
 
       <form id="form-nueva-salida" class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
         <div>
-          <label for="input-curso" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
-            1. Curso / Grupo
-          </label>
+          <label for="input-curso" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">1. Curso / Grupo</label>
           <select id="input-curso" required class="w-full px-4 py-3.5 text-base font-semibold rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-[#00A4E4] focus:outline-none">
             <option value="">Selecciona un curso...</option>
           </select>
         </div>
 
         <div>
-          <label for="input-tramo" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
-            2. Tramo Horario
-          </label>
+          <label for="input-tramo" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">2. Tramo Horario</label>
           <select id="input-tramo" required class="w-full px-4 py-3.5 text-base font-semibold rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-[#00A4E4] focus:outline-none">
             <option value="">Selecciona tramo horario...</option>
             <option value="1ª Hora (08:00 - 09:00)">1ª Hora (08:00 - 09:00) — Prohibida por norma</option>
@@ -362,21 +267,13 @@
         </div>
 
         <div>
-          <label for="input-alumno-search" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
-            3. Alumno / a
-          </label>
+          <label for="input-alumno-search" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">3. Alumno / a</label>
           <div class="space-y-2">
             <div class="relative">
               <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
-              <input
-                id="input-alumno-search"
-                type="search"
-                disabled
-                placeholder="Primero selecciona un curso..."
-                class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-100 focus:bg-white focus:border-[#00A4E4] focus:outline-none disabled:opacity-60"
-              />
+              <input id="input-alumno-search" type="search" disabled placeholder="Primero selecciona un curso..." class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-100 focus:bg-white focus:border-[#00A4E4] focus:outline-none disabled:opacity-60" />
             </div>
             <select id="input-alumno" required disabled class="w-full px-4 py-3.5 text-base font-semibold rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-[#00A4E4] focus:outline-none disabled:opacity-60">
               <option value="">Selecciona un alumno/a...</option>
@@ -447,57 +344,38 @@
     </div>
   </div>
 
-  <!-- TOAST -->
   <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] max-w-sm w-[90%] px-4 py-3 rounded-2xl bg-[#0F172A] text-white text-sm font-bold shadow-xl flex items-center gap-2.5">
     <span id="toast-icon" class="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center shrink-0"></span>
     <span id="toast-message"></span>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- LÓGICA DE LA APLICACIÓN                                   -->
-  <!-- ========================================================= -->
   <script>
     // =========================================================================
-    // CONFIGURACIÓN DEL CENTRO (MODIFICAR AQUÍ ANTES DE DESPLEGAR)
+    // CONFIGURACIÓN DEL CENTRO (PEGA TU URL Y TU PIN AQUÍ)
     // =========================================================================
-    const CENTRO_PIN = "4170"; // Debe coincidir con el PIN del Google Apps Script
+    const CENTRO_PIN = "4170";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyCN7bgWJpvk3zywXS1eYHWkKPZHjacO6MSYesKd8lQRjg1ISbjeHdY_ArPHwN9Hqkbg/exec";
 
-    // Logo Oficial IES Pepe Ruíz Vela (vectorial fiel para interfaz e icono de móvil)
     const LOGO_SVG = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
         <rect width="512" height="512" fill="#FFFFFF"/>
         <text x="28" y="114" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="64" letter-spacing="-1">
           <tspan fill="#F45D48">IES</tspan><tspan fill="#0F172A"> PEPE</tspan>
         </text>
-        <text x="28" y="176" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="60" letter-spacing="-1" fill="#0F172A">
-          RUIZ VELA
-        </text>
-        <!-- Edificio izquierdo coral -->
-        <path d="M28 334 L28 268 L110 256 L160 212 L192 212 L242 224 L244 256 L342 264 L342 304"
-              fill="none" stroke="#F45D48" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Torre derecha turquesa -->
-        <path d="M312 332 L316 146 L310 136 Q372 126 436 144 L444 206 L478 214 L476 306"
-              fill="none" stroke="#00A9B8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Río azul inferior -->
-        <path d="M26 372 Q190 356 320 340 Q405 326 462 302 C480 296 490 306 484 322 C476 338 446 348 330 358 Q180 370 28 378 Z"
-              fill="#0084D4"/>
-        <text x="28" y="426" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="33" fill="#0F172A">
-          Villaverde del Río
-        </text>
-        <text x="98" y="466" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="33" fill="#0F172A">
-          (Sevilla)
-        </text>
+        <text x="28" y="176" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="60" letter-spacing="-1" fill="#0F172A">RUIZ VELA</text>
+        <path d="M28 334 L28 268 L110 256 L160 212 L192 212 L242 224 L244 256 L342 264 L342 304" fill="none" stroke="#F45D48" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M312 332 L316 146 L310 136 Q372 126 436 144 L444 206 L478 214 L476 306" fill="none" stroke="#00A9B8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M26 372 Q190 356 320 340 Q405 326 462 302 C480 296 490 306 484 322 C476 338 446 348 330 358 Q180 370 28 378 Z" fill="#0084D4"/>
+        <text x="28" y="426" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="33" fill="#0F172A">Villaverde del Río</text>
+        <text x="98" y="466" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="33" fill="#0F172A">(Sevilla)</text>
       </svg>
     `;
 
-    const TRAMOS_PROHIBIDOS = [
-      "1ª Hora (08:00 - 09:00)",
-      "4ª Hora (11:30 - 12:30)"
-    ];
-
+    const TRAMOS_PROHIBIDOS = ["1ª Hora (08:00 - 09:00)", "4ª Hora (11:30 - 12:30)"];
     const LS_PIN_SAVED = "ies_prv_pin_saved";
     const LS_DOCENTE_NAME = "ies_prv_docente";
+    const LS_CACHE_ALUMNADO = "ies_prv_cache_alumnado";
+    const LS_CACHE_REGISTROS = "ies_prv_cache_registros";
     const LS_DEMO_DOCENTES = "ies_prv_demo_docentes_v1";
     const LS_DEMO_ALUMNADO = "ies_prv_demo_alumnado_v1";
     const LS_DEMO_REGISTROS = "ies_prv_demo_registros_v1";
@@ -512,9 +390,6 @@
       urgencia: false
     };
 
-    // =========================================================================
-    // INICIALIZAR LOGO E ICONOS MÓVIL (PNG 512x512 PARA ANDROID E IPHONE)
-    // =========================================================================
     function initLogosAndMobileIcons() {
       document.getElementById("login-logo-box").innerHTML = LOGO_SVG;
       document.getElementById("header-logo-box").innerHTML = LOGO_SVG;
@@ -524,8 +399,7 @@
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement("canvas");
-        canvas.width = 512;
-        canvas.height = 512;
+        canvas.width = 512; canvas.height = 512;
         const ctx = canvas.getContext("2d");
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(0, 0, 512, 512);
@@ -543,9 +417,7 @@
           display: "standalone",
           background_color: "#FFFFFF",
           theme_color: "#0F172A",
-          icons: [
-            { src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-          ]
+          icons: [{ src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }]
         };
         const manBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
         document.getElementById("manifest-link").href = URL.createObjectURL(manBlob);
@@ -553,14 +425,14 @@
       img.src = svgUrl;
     }
 
-    // =========================================================================
-    // UTILIDADES DE FECHA Y HORA (Europe/Madrid)
-    // =========================================================================
     function getMadridDateStr(dateObj = new Date()) {
       try {
-        return new Intl.DateTimeFormat("en-CA", {
+        const parts = new Intl.DateTimeFormat("en-GB", {
           timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit"
-        }).format(dateObj);
+        }).formatToParts(dateObj);
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        return `${map.year}-${map.month}-${map.day}`;
       } catch (e) {
         const y = dateObj.getFullYear();
         const m = String(dateObj.getMonth() + 1).padStart(2, "0");
@@ -571,9 +443,12 @@
 
     function getMadridTimeStr(dateObj = new Date()) {
       try {
-        return new Intl.DateTimeFormat("es-ES", {
+        const parts = new Intl.DateTimeFormat("es-ES", {
           timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hour12: false
-        }).format(dateObj);
+        }).formatToParts(dateObj);
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        return `${map.hour}:${map.minute}`;
       } catch (e) {
         return `${String(dateObj.getHours()).padStart(2, "0")}:${String(dateObj.getMinutes()).padStart(2, "0")}`;
       }
@@ -588,6 +463,15 @@
       const d = new Date();
       d.setDate(d.getDate() - daysAgo);
       return getMadridDateStr(d);
+    }
+
+    function normalizeFecha(raw) {
+      const s = String(raw || "").trim();
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+      return s;
     }
 
     function formatHoraDisplay(raw) {
@@ -612,82 +496,28 @@
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
-    // =========================================================================
-    // DATOS DEMO (MODO FALLBACK LOCAL)
-    // =========================================================================
     function initDemoDataIfNeeded() {
       if (!localStorage.getItem(LS_DEMO_DOCENTES)) {
-        const demoDocentes = [
-          "Álvarez Moreno, Laura",
-          "Campos Herrera, Antonio",
-          "Fernández Castro, Elena",
-          "García López, María",
-          "Jiménez Ortiz, Carlos",
-          "López Ruiz, Rafael",
-          "Martínez Vargas, Isabel",
-          "Pérez Domínguez, Javier",
-          "Rodríguez Gil, Carmen",
-          "Sánchez Peña, Manuel",
-          "Torres Blanco, Ana"
-        ];
-        localStorage.setItem(LS_DEMO_DOCENTES, JSON.stringify(demoDocentes));
+        localStorage.setItem(LS_DEMO_DOCENTES, JSON.stringify([
+          "Álvarez Moreno, Laura", "García López, María", "López Ruiz, Rafael", "Pérez Domínguez, Javier"
+        ]));
       }
-
       if (!localStorage.getItem(LS_DEMO_ALUMNADO)) {
-        const demoAlumnado = [
-          { curso: "1º ESO A", alumno: "Aguilar Fernández, Lucía", observaciones: "" },
+        localStorage.setItem(LS_DEMO_ALUMNADO, JSON.stringify([
           { curso: "1º ESO A", alumno: "Benítez Carmona, Hugo", observaciones: "Autorización médica puntual" },
-          { curso: "1º ESO A", alumno: "Domínguez Ruiz, Sofía", observaciones: "" },
           { curso: "1º ESO A", alumno: "Gómez Navarro, Mateo", observaciones: "" },
-          { curso: "1º ESO B", alumno: "Castillo Morales, Daniela", observaciones: "" },
-          { curso: "1º ESO B", alumno: "Herrera López, Alejandro", observaciones: "" },
-          { curso: "2º ESO A", alumno: "Lozano Serrano, Pablo", observaciones: "" },
-          { curso: "2º ESO A", alumno: "Martín Delgado, Carmen", observaciones: "Diabetes tipo 1 - Puede requerir salidas frecuentes" },
-          { curso: "2º ESO B", alumno: "Moreno Vargas, Alba", observaciones: "" },
-          { curso: "3º ESO A", alumno: "Ortiz Romero, Paula", observaciones: "" },
-          { curso: "4º ESO A", alumno: "Torres Blanco, Elena", observaciones: "" },
-          { curso: "1º Bachillerato A", alumno: "Cano Muñoz, Marta", observaciones: "" }
-        ];
-        localStorage.setItem(LS_DEMO_ALUMNADO, JSON.stringify(demoAlumnado));
+          { curso: "2º ESO A", alumno: "Martín Delgado, Carmen", observaciones: "" }
+        ]));
       }
-
       if (!localStorage.getItem(LS_DEMO_REGISTROS)) {
-        const hoy = getMadridDateStr();
-        const ayer = getDaysAgoStr(1);
-        const demoRegistros = [
-          {
-            id: "demo-1", fecha: hoy, horaExacta: "09:18",
-            tramoHorario: "2ª Hora (09:00 - 10:00)", curso: "1º ESO A",
-            alumno: "Gómez Navarro, Mateo", docente: "Pérez Domínguez, Javier",
-            urgencia: false, motivoUrgencia: ""
-          },
-          {
-            id: "demo-2", fecha: hoy, horaExacta: "11:42",
-            tramoHorario: "4ª Hora (11:30 - 12:30)", curso: "1º ESO A",
-            alumno: "Benítez Carmona, Hugo", docente: "López Ruiz, Rafael",
-            urgencia: true, motivoUrgencia: "Autorización médica"
-          },
-          {
-            id: "demo-3", fecha: ayer, horaExacta: "09:40",
-            tramoHorario: "2ª Hora (09:00 - 10:00)", curso: "1º ESO A",
-            alumno: "Gómez Navarro, Mateo", docente: "García López, María",
-            urgencia: false, motivoUrgencia: ""
-          }
-        ];
-        localStorage.setItem(LS_DEMO_REGISTROS, JSON.stringify(demoRegistros));
+        localStorage.setItem(LS_DEMO_REGISTROS, JSON.stringify([]));
       }
     }
 
-    // =========================================================================
-    // CARGA DE DOCENTES (PÚBLICA) Y DATOS DE MENORES (PROTEGIDA POR PIN)
-    // =========================================================================
     async function cargarListaDocentes() {
       const listEl = document.getElementById("docentes-list");
       listEl.innerHTML = `<p class="p-3 text-xs text-slate-400 text-center">Cargando lista de docentes...</p>`;
@@ -697,7 +527,8 @@
           initDemoDataIfNeeded();
           state.docentes = JSON.parse(localStorage.getItem(LS_DEMO_DOCENTES) || "[]");
         } else {
-          const url = `${GOOGLE_SCRIPT_URL}?action=docentes`;
+          // _t evita cualquier caché del navegador
+          const url = `${GOOGLE_SCRIPT_URL}?action=docentes&_t=${Date.now()}`;
           const res = await fetch(url, { method: "GET", redirect: "follow" });
           const data = await res.json();
           if (data.status === "ok" && Array.isArray(data.docentes)) {
@@ -720,22 +551,14 @@
 
       const listEl = document.getElementById("docentes-list");
       if (filtrados.length === 0) {
-        listEl.innerHTML = `<p class="p-3 text-xs text-slate-400 text-center">No hay docentes que coincidan con "${escapeHtml(query)}"</p>`;
+        listEl.innerHTML = `<p class="p-3 text-xs text-slate-400 text-center">Sin coincidencias</p>`;
         return;
       }
 
       listEl.innerHTML = filtrados.map(doc => {
         const isSelected = state.selectedDocente === doc;
         return `
-          <button
-            type="button"
-            data-docente="${escapeHtml(doc)}"
-            class="docente-item w-full text-left px-3.5 py-2.5 text-sm flex items-center justify-between transition-colors ${
-              isSelected
-                ? "bg-[#00A4E4]/15 text-[#0F172A] font-extrabold border-l-4 border-[#00A4E4]"
-                : "bg-white hover:bg-slate-100 text-slate-700 font-medium"
-            }"
-          >
+          <button type="button" data-docente="${escapeHtml(doc)}" class="docente-item w-full text-left px-3.5 py-2.5 text-sm flex items-center justify-between transition-colors ${isSelected ? "bg-[#00A4E4]/15 text-[#0F172A] font-extrabold border-l-4 border-[#00A4E4]" : "bg-white hover:bg-slate-100 text-slate-700 font-medium"}">
             <span class="truncate">${escapeHtml(doc)}</span>
             ${isSelected ? `<svg class="w-4 h-4 text-[#00A4E4] shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
           </button>
@@ -743,9 +566,7 @@
       }).join("");
 
       document.querySelectorAll(".docente-item").forEach(btn => {
-        btn.addEventListener("click", () => {
-          seleccionarDocente(btn.dataset.docente);
-        });
+        btn.addEventListener("click", () => seleccionarDocente(btn.dataset.docente));
       });
     }
 
@@ -775,15 +596,23 @@
           state.registros = JSON.parse(localStorage.getItem(LS_DEMO_REGISTROS) || "[]");
         } else {
           document.getElementById("demo-banner").classList.add("hidden");
-          const url = `${GOOGLE_SCRIPT_URL}?pin=${encodeURIComponent(pin)}`;
+          // _t=${Date.now()} garantiza datos frescos siempre sin caché
+          const url = `${GOOGLE_SCRIPT_URL}?pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
           const res = await fetch(url, { method: "GET", redirect: "follow" });
           const data = await res.json();
           if (data.status !== "ok") {
             if (data.code === "BAD_PIN") throw new Error("BAD_PIN");
             throw new Error(data.message || "Error leyendo datos");
           }
-          state.alumnado = Array.isArray(data.alumnado) ? data.alumnado : [];
-          state.registros = Array.isArray(data.registros) ? data.registros : [];
+
+          if (Array.isArray(data.alumnado)) {
+            state.alumnado = data.alumnado;
+            localStorage.setItem(LS_CACHE_ALUMNADO, JSON.stringify(state.alumnado));
+          }
+          if (Array.isArray(data.registros)) {
+            state.registros = data.registros.map(r => ({ ...r, fecha: normalizeFecha(r.fecha) }));
+            localStorage.setItem(LS_CACHE_REGISTROS, JSON.stringify(state.registros));
+          }
           if (Array.isArray(data.docentes)) state.docentes = data.docentes;
         }
         renderAll();
@@ -796,12 +625,7 @@
     async function guardarRegistro(payload) {
       const pin = localStorage.getItem(LS_PIN_SAVED) || "";
       if (!GOOGLE_SCRIPT_URL) {
-        const nuevo = {
-          id: "demo-" + Date.now(),
-          fecha: getMadridDateStr(),
-          horaExacta: getMadridTimeStr(),
-          ...payload
-        };
+        const nuevo = { id: "demo-" + Date.now(), fecha: getMadridDateStr(), horaExacta: getMadridTimeStr(), ...payload };
         state.registros.push(nuevo);
         localStorage.setItem(LS_DEMO_REGISTROS, JSON.stringify(state.registros));
         return nuevo;
@@ -816,29 +640,40 @@
         if (data.status !== "ok") throw new Error(data.message || "Error al guardar");
         const nuevo = {
           id: data.id || String(Date.now()),
-          fecha: data.fecha || getMadridDateStr(),
+          fecha: normalizeFecha(data.fecha || getMadridDateStr()),
           horaExacta: data.horaExacta || getMadridTimeStr(),
           ...payload
         };
         state.registros.push(nuevo);
+        localStorage.setItem(LS_CACHE_REGISTROS, JSON.stringify(state.registros));
         return nuevo;
       }
     }
 
-    // =========================================================================
-    // LOGIN / SESIÓN
-    // =========================================================================
     async function checkAuth() {
       const savedPin = localStorage.getItem(LS_PIN_SAVED) || "";
       const savedDocente = localStorage.getItem(LS_DOCENTE_NAME) || "";
 
       if (savedPin && savedDocente) {
+        // Carga instantánea desde respaldo local mientras sincroniza con Google
+        const cachedAlum = localStorage.getItem(LS_CACHE_ALUMNADO);
+        const cachedReg = localStorage.getItem(LS_CACHE_REGISTROS);
+        if (cachedAlum) state.alumnado = JSON.parse(cachedAlum);
+        if (cachedReg) state.registros = JSON.parse(cachedReg);
+
         try {
-          await cargarDatosProtegidos(savedPin);
           mostrarApp(savedDocente);
+          renderAll();
+          await cargarDatosProtegidos(savedPin);
           return;
         } catch (e) {
-          localStorage.removeItem(LS_PIN_SAVED);
+          if (e.message === "BAD_PIN") {
+            localStorage.removeItem(LS_PIN_SAVED);
+          } else {
+            // Si falla la red al abrir, mantenemos los datos en caché sin borrar nada
+            showToast("Sin conexión: mostrando último respaldo", true);
+            return;
+          }
         }
       }
 
@@ -858,6 +693,17 @@
       document.getElementById("app-shell").classList.add("flex");
     }
 
+    // Sincronización automática cuando el docente vuelve a abrir la app desde segundo plano
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        const savedPin = localStorage.getItem(LS_PIN_SAVED);
+        const appVisible = !document.getElementById("app-shell").classList.contains("hidden");
+        if (savedPin && appVisible) {
+          cargarDatosProtegidos(savedPin).catch(() => {});
+        }
+      }
+    });
+
     document.getElementById("docente-search").addEventListener("input", renderListaDocentes);
     document.getElementById("btn-reload-docentes").addEventListener("click", cargarListaDocentes);
 
@@ -872,7 +718,6 @@
         errBox.classList.remove("hidden");
         return;
       }
-
       if (pin !== CENTRO_PIN) {
         errBox.textContent = "PIN incorrecto. Verifica el código con Jefatura de Estudios.";
         errBox.classList.remove("hidden");
@@ -908,9 +753,6 @@
       cargarListaDocentes();
     });
 
-    // =========================================================================
-    // NAVEGACIÓN Y RENDERIZADO
-    // =========================================================================
     function switchTab(tab) {
       state.activeTab = tab;
       const tabHoy = document.getElementById("tab-hoy");
@@ -941,9 +783,10 @@
     document.getElementById("btn-refresh").addEventListener("click", async () => {
       try {
         await cargarDatosProtegidos(localStorage.getItem(LS_PIN_SAVED) || "");
-        showToast("Datos sincronizados");
+        showToast("Datos actualizados");
       } catch (e) {
-        showToast("Error al sincronizar", true);
+        // Si falla la red, NO borramos state.registros
+        showToast("No se pudo conectar. Se mantienen los datos actuales.", true);
       }
     });
 
@@ -958,13 +801,11 @@
       const inputCurso = document.getElementById("input-curso");
 
       const currentFilter = filterCurso.value;
-      filterCurso.innerHTML = `<option value="">Todos los cursos</option>` +
-        cursos.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      filterCurso.innerHTML = `<option value="">Todos los cursos</option>` + cursos.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
       if (cursos.includes(currentFilter)) filterCurso.value = currentFilter;
 
       const currentInput = inputCurso.value;
-      inputCurso.innerHTML = `<option value="">Selecciona un curso...</option>` +
-        cursos.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      inputCurso.innerHTML = `<option value="">Selecciona un curso...</option>` + cursos.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
       if (cursos.includes(currentInput)) inputCurso.value = currentInput;
     }
 
@@ -973,7 +814,7 @@
       const query = document.getElementById("filter-search").value.trim().toLowerCase();
       const cursoFilter = document.getElementById("filter-curso").value;
 
-      const registrosHoy = state.registros.filter(r => r.fecha === hoy);
+      const registrosHoy = state.registros.filter(r => normalizeFecha(r.fecha) === hoy);
       document.getElementById("stat-total-hoy").textContent = registrosHoy.length;
       document.getElementById("stat-urgencias-hoy").textContent = registrosHoy.filter(r => r.urgencia).length;
       document.getElementById("stat-fecha-hoy").textContent = new Intl.DateTimeFormat("es-ES", {
@@ -982,9 +823,7 @@
 
       const filtrados = [...registrosHoy].reverse().filter(r => {
         const matchCurso = !cursoFilter || r.curso === cursoFilter;
-        const matchSearch = !query ||
-          (r.alumno || "").toLowerCase().includes(query) ||
-          (r.docente || "").toLowerCase().includes(query);
+        const matchSearch = !query || (r.alumno || "").toLowerCase().includes(query) || (r.docente || "").toLowerCase().includes(query);
         return matchCurso && matchSearch;
       });
 
@@ -992,7 +831,7 @@
       if (filtrados.length === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl p-8 text-center border border-slate-200/80">
-            <p class="text-sm font-bold text-slate-700">No hay salidas registradas con estos criterios</p>
+            <p class="text-sm font-bold text-slate-700">No hay salidas registradas hoy con estos criterios</p>
             <p class="text-xs text-slate-400 mt-1">Pulsa "+ Nueva Salida" para registrar una autorización.</p>
           </div>
         `;
@@ -1000,12 +839,8 @@
       }
 
       container.innerHTML = filtrados.map(r => {
-        const urgenciaBadge = r.urgencia
-          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#F45D48]/15 text-[#F45D48] text-[10px] font-extrabold uppercase tracking-wide">Urgencia</span>`
-          : "";
-        const motivoLine = r.urgencia && r.motivoUrgencia
-          ? `<p class="mt-2 text-xs font-semibold text-[#F45D48] bg-[#F45D48]/5 rounded-lg px-2.5 py-1.5 border border-[#F45D48]/20">Motivo: ${escapeHtml(r.motivoUrgencia)}</p>`
-          : "";
+        const urgenciaBadge = r.urgencia ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#F45D48]/15 text-[#F45D48] text-[10px] font-extrabold uppercase tracking-wide">Urgencia</span>` : "";
+        const motivoLine = r.urgencia && r.motivoUrgencia ? `<p class="mt-2 text-xs font-semibold text-[#F45D48] bg-[#F45D48]/5 rounded-lg px-2.5 py-1.5 border border-[#F45D48]/20">Motivo: ${escapeHtml(r.motivoUrgencia)}</p>` : "";
 
         return `
           <article class="bg-white rounded-2xl p-4 border ${r.urgencia ? "border-[#F45D48]/40" : "border-slate-200/80"} shadow-sm">
@@ -1034,9 +869,10 @@
     function renderEstadisticas() {
       const hoy = getMadridDateStr();
       const limite7d = getDaysAgoStr(6);
-      const subset = state.registros.filter(r =>
-        state.statsRange === "hoy" ? r.fecha === hoy : (r.fecha >= limite7d && r.fecha <= hoy)
-      );
+      const subset = state.registros.filter(r => {
+        const f = normalizeFecha(r.fecha);
+        return state.statsRange === "hoy" ? f === hoy : (f >= limite7d && f <= hoy);
+      });
 
       document.getElementById("stats-total-badge").textContent = `${subset.length} salidas`;
 
@@ -1060,9 +896,7 @@
                 <p class="text-[11px] font-medium text-slate-500">${escapeHtml(item.curso)}</p>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-[#0F172A] shrink-0">
-              ${item.count} ${item.count === 1 ? "vez" : "veces"}
-            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-[#0F172A] shrink-0">${item.count} ${item.count === 1 ? "vez" : "veces"}</span>
           </div>
         `).join("");
 
@@ -1110,9 +944,6 @@
       });
     });
 
-    // =========================================================================
-    // FORMULARIO NUEVA SALIDA + SEMÁFORO + NORMA
-    // =========================================================================
     const modal = document.getElementById("modal-nueva-salida");
     const inputCurso = document.getElementById("input-curso");
     const inputTramo = document.getElementById("input-tramo");
@@ -1193,8 +1024,11 @@
 
       const hoy = getMadridDateStr();
       const hace7d = getDaysAgoStr(6);
-      const salidasHoy = state.registros.filter(r => r.curso === curso && r.alumno === alumno && r.fecha === hoy).length;
-      const salidas7d = state.registros.filter(r => r.curso === curso && r.alumno === alumno && r.fecha >= hace7d && r.fecha <= hoy).length;
+      const salidasHoy = state.registros.filter(r => r.curso === curso && r.alumno === alumno && normalizeFecha(r.fecha) === hoy).length;
+      const salidas7d = state.registros.filter(r => {
+        const f = normalizeFecha(r.fecha);
+        return r.curso === curso && r.alumno === alumno && f >= hace7d && f <= hoy;
+      }).length;
 
       const card = document.getElementById("semaforo-card");
       const dot = document.getElementById("semaforo-dot");
@@ -1264,7 +1098,6 @@
       const tramo = inputTramo.value;
       const esProhibido = TRAMOS_PROHIBIDOS.includes(tramo);
       document.getElementById("alerta-norma").classList.toggle("hidden", !esProhibido);
-
       const camposOk = Boolean(inputCurso.value && tramo && inputAlumno.value);
       const normaOk = !esProhibido || state.urgencia;
       const motivoOk = !state.urgencia || inputMotivo.value.trim().length > 0;
@@ -1315,7 +1148,6 @@
       toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
     }
 
-    // Arranque
     initLogosAndMobileIcons();
     checkAuth();
   </script>
